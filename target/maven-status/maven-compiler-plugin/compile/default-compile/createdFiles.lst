@@ -1,0 +1,9 @@
+com\emailverifier\service\ClaudeApiService.class
+com\emailverifier\repository\EmailVerificationRepository.class
+com\emailverifier\EmailVerifierApplication.class
+com\emailverifier\dto\ValidationRequest.class
+com\emailverifier\service\EmailValidationService.class
+com\emailverifier\model\EmailVerificationLog.class
+com\emailverifier\controller\EmailValidationController.class
+com\emailverifier\dto\ValidationResponse.class
+com\emailverifier\dto\ValidationResponse$ValidationResponseBuilder.class

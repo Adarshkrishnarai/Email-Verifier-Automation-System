@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification & Risk Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1>Email Verifier <span>Pro</span></h1>
+            <p>Advanced real-time risk detection and validation engine</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-target="singleSection">Single Scan</button>
+            <button class="nav-tab" data-target="bulkSection">Bulk Upload</button>
+            <button class="nav-tab" data-target="historySection" id="historyTabBtn">History</button>
+        </div>
+
+        <!-- Single Scan Section -->
+        <section id="singleSection" class="tab-pane active scanner-card glass-panel">
+            <form id="verifyForm">
+                <div class="input-group">
+                    <input type="email" id="emailInput" placeholder="Enter email address to verify..." required autocomplete="off">
+                </div>
+                
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="useClaudeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Enable AI deep analysis (Claude)</span>
+                </div>
+
+                <button type="submit" class="btn-verify" id="verifyBtn">
+                    <span class="btn-text">Analyze Email</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+
+            <div id="resultSection" class="result-card hidden mt-4">
+                <div class="result-header">
+                    <h2>Analysis Result</h2>
+                    <div id="riskBadge" class="badge"></div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="label">Email Address</span>
+                        <span class="value" id="resEmail"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Format Status</span>
+                        <span class="value" id="resFormat"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Domain Status</span>
+                        <span class="value" id="resDomain"></span>
+                    </div>
+                    <div class="stat-item full-width">
+                        <span class="label">Primary Reason</span>
+                        <span class="value highlight" id="resReason"></span>
+                    </div>
+                </div>
+
+                <div id="claudeAnalysisSection" class="ai-analysis hidden">
+                    <div class="ai-header">
+                        <div class="ai-icon">✨</div>
+                        <h3>AI Insights</h3>
+                    </div>
+                    <p id="resClaude"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk Upload Section -->
+        <section id="bulkSection" class="tab-pane hidden scanner-card glass-panel">
+            <form id="bulkForm">
+                <div class="upload-area">
+                    <input type="file" id="bulkFileInput" accept=".csv,.txt" required>
+                    <div class="upload-icon">📄</div>
+                    <p>Upload a .txt or .csv file containing emails</p>
+                </div>
+
+                <button type="submit" class="btn-verify mt-4" id="bulkBtn">
+                    <span class="btn-text">Scan Bulk File</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </form>
+
+            <div id="bulkResultSection" class="result-card table-container hidden mt-4">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Risk</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bulkTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- History Dashboard Section -->
+        <section id="historySection" class="tab-pane hidden scanner-card glass-panel wide-panel">
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Risk</th>
+                            <th>Reason</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="5" class="text-center loader-cell"><div class="loader inline-loader"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
