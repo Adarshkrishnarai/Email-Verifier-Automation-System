@@ -59,3 +59,22 @@ You must have MySQL running on your machine.
 
 ## Test Cases Included
 We have included sample JUnit tests. You can run them in Eclipse by Right-clicking `src/test/java/com/emailverifier/EmailValidationServiceTest.java` and selecting **Run As** -> **JUnit Test**.
+
+---
+
+## Deploying to Render
+Your code is fully prepared for an automated build on **Render**. A `Dockerfile` and a `render.yaml` configuration file have been automatically generated for you.
+
+### Deployment Steps:
+1. Go to your GitHub account and create a new empty repository (e.g., `email-verifier-pro`).
+2. Push your localized code to GitHub:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/email-verifier-pro.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. Create an account on **[Render.com](https://render.com/)**.
+4. Inside the Render Dashboard, click **New +** and select **Blueprint**.
+5. Connect your GitHub account and select your `email-verifier-pro` repository.
+6. Render will automatically read the `render.yaml` and `Dockerfile`, then build and deploy the web service immediately on the cloud as a free hosted app!
+
